@@ -62,6 +62,11 @@ function SpendingReportScreen({ theme, route, navigation }) {
 
   const isFocused = useIsFocused()
 
+  useEffect(() => navigation.addListener('blur', () => {
+    setShowStartDate(false)
+    setShowEndDate(false)
+  }), [navigation])
+
   const choosePeriod = async (index) => {
     if (index === 'all') {
       let row = await fetchEarliestSpendingDate(vehicleId);

@@ -89,6 +89,11 @@ function FuelConsumptionScreen({ theme, route, navigation }) {
 
   const isFocused = useIsFocused()
 
+  useEffect(() => navigation.addListener('blur', () => {
+    setShowStartFillingDate(false)
+    setShowEndFillingDate(false)
+  }), [navigation])
+
   const setPeriod = async (index) => {
     console.log("at setperiod", vehicleId)
     if (index === 'all') {
