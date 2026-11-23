@@ -30,6 +30,7 @@ function SpendingReportScreen({ theme, route, navigation }) {
   const [showStartDate, setShowStartDate] = useState(false)
   const [showEndDate, setShowEndDate] = useState(false)
   const [observation, setObservation] = useState('')
+  const [appliedObservation, setAppliedObservation] = useState('')
   const TABLE_MODE = true
   const CARD_MODE = false
   const [tableData, setTableData] = useState([])
@@ -103,11 +104,11 @@ function SpendingReportScreen({ theme, route, navigation }) {
           continue
         }
 
-        if (observation) {
+        if (appliedObservation) {
           if (!spending.Observacao) {
             continue
           }
-          const str = observation.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+          const str = appliedObservation.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
           const strDatabase = spending.Observacao.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
           if (strDatabase.indexOf(str) === -1) {
             continue
@@ -125,7 +126,7 @@ function SpendingReportScreen({ theme, route, navigation }) {
         ]);
         totalSumAcc += spending.Valor
 
-        if (spending.KM && observation.length === 0 && selectedItems.length === 0) {
+        if (spending.KM && appliedObservation.length === 0 && selectedItems.length === 0) {
           if (temp.length === 1) {
             minKm = maxKm = spending.KM 
           } else {
@@ -148,7 +149,7 @@ function SpendingReportScreen({ theme, route, navigation }) {
     }
     setVehicleId(cars[0].index)
     setVehicles(cars)
-  }, [period, selectedItems, observation]);
+  }, [period, selectedItems, appliedObservation]);
 
   useEffect(() => {
     if (!isFocused) {
@@ -297,10 +298,10 @@ function SpendingReportScreen({ theme, route, navigation }) {
             label={t('observation')}
             value={observation}
             onChangeText={text => setObservation(text)}
-            onBlur={() => search()}
+            onBlur={() => setAppliedObservation(observation)}
             mode='outlined'
             style={{flex: 1}}
-            left={<TextInput.Icon name={'magnify'} color={'grey'}/>}
+            // left={<TextInput.Icon name={'magnify'} color={'grey'}/>}
           />
         </View>
 
