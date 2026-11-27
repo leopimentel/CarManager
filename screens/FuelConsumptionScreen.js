@@ -19,6 +19,7 @@ import Colors from '../constants/Colors'
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import VehiclePicker from '../components/VehiclePicker';
 import BarChart, { buildFuelAverageChartData } from '../components/BarChart';
+import useCloseDatePickersOnBlur from '../hooks/useCloseDatePickersOnBlur';
 
 function FuelConsumptionScreen({ theme, route, navigation }) {
   const styles = getStyles(theme)
@@ -89,10 +90,7 @@ function FuelConsumptionScreen({ theme, route, navigation }) {
 
   const isFocused = useIsFocused()
 
-  useEffect(() => navigation.addListener('blur', () => {
-    setShowStartFillingDate(false)
-    setShowEndFillingDate(false)
-  }), [navigation])
+  useCloseDatePickersOnBlur(navigation, setShowStartFillingDate, setShowEndFillingDate)
 
   const setPeriod = async (index) => {
     console.log("at setperiod", vehicleId)

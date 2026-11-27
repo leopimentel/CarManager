@@ -20,6 +20,7 @@ import SectionedMultiSelect from 'react-native-sectioned-multi-select';
 import { exportTableToCSV } from '../utils/csv'
 import VehiclePicker from '../components/VehiclePicker';
 import BarChart, { buildSpendingChartData } from '../components/BarChart';
+import useCloseDatePickersOnBlur from '../hooks/useCloseDatePickersOnBlur';
 
 function SpendingReportScreen({ theme, route, navigation }) {
   const styles = getStyles(theme)
@@ -62,10 +63,7 @@ function SpendingReportScreen({ theme, route, navigation }) {
 
   const isFocused = useIsFocused()
 
-  useEffect(() => navigation.addListener('blur', () => {
-    setShowStartDate(false)
-    setShowEndDate(false)
-  }), [navigation])
+  useCloseDatePickersOnBlur(navigation, setShowStartDate, setShowEndDate)
 
   const choosePeriod = async (index) => {
     if (index === 'all') {

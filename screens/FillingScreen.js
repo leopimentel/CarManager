@@ -17,6 +17,7 @@ import { useIsFocused } from '@react-navigation/native'
 import { NumericFormat } from 'react-number-format';
 import VehiclePicker from '../components/VehiclePicker';
 import { showConfirmAlert, showMessageAlert } from '../utils/alert';
+import useCloseDatePickersOnBlur from '../hooks/useCloseDatePickersOnBlur';
 
 function FillingScreen({ theme, route, navigation }) {
   const styles = getStyles(theme)
@@ -60,6 +61,8 @@ function FillingScreen({ theme, route, navigation }) {
   })
   
   const isFocused = useIsFocused()
+
+  useCloseDatePickersOnBlur(navigation, setShowDatePicker)
 
   const OnBlurLitters = (_) => {
     if (litters && pricePerUnit) {

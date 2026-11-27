@@ -17,6 +17,7 @@ import { useIsFocused } from '@react-navigation/native'
 import { AppContext } from "../providers/BellProvider";
 import VehiclePicker from '../components/VehiclePicker';
 import { showConfirmAlert } from '../utils/alert';
+import useCloseDatePickersOnBlur from '../hooks/useCloseDatePickersOnBlur';
 
 function ReminderScreen({ theme, route, navigation }) {
   const styles = getStyles(theme)
@@ -39,6 +40,8 @@ function ReminderScreen({ theme, route, navigation }) {
   const [visibleDialog, setVisibleDialog] = useState(false)
   const { notify } = useContext(AppContext);
   const isFocused = useIsFocused()
+
+  useCloseDatePickersOnBlur(navigation, setShowDatePicker)
 
   useEffect(() => {
     async function fetchData() {

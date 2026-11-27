@@ -16,6 +16,7 @@ import Colors from '../constants/Colors';
 import { useIsFocused } from '@react-navigation/native'
 import VehiclePicker from '../components/VehiclePicker';
 import { showConfirmAlert } from '../utils/alert';
+import useCloseDatePickersOnBlur from '../hooks/useCloseDatePickersOnBlur';
 
 function SpendingScreen({ theme, route, navigation }) {
   const styles = getStyles(theme)
@@ -39,6 +40,8 @@ function SpendingScreen({ theme, route, navigation }) {
   })
 
   const isFocused = useIsFocused()
+
+  useCloseDatePickersOnBlur(navigation, setShowDatePicker)
 
   useEffect(() => {
     console.log("isFocused", isFocused)

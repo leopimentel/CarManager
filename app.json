@@ -7,7 +7,7 @@
       "android",
       "web"
     ],
-    "version": "1.0.50",
+    "version": "1.0.51",
     "orientation": "portrait",
     "experiments": {
       "reactCompiler": true
@@ -23,7 +23,7 @@
     ],
     "android": {
       "package": "com.webmoderna.carManager",
-      "versionCode": 51,
+      "versionCode": 52,
       "permissions": [],
       "adaptiveIcon": {
         "backgroundColor": "#FFD648",
